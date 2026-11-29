@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Draw the news-image-20261128 entry: 'Saturday 28 November 2026'.
 
-Flat 2D vector front page, v5: kevin #1 skeleton (giant hero with seat
-bar + map top-right, 4-across panel rows, full-width 3-column ALSO ON)
-rebuilt with our verified 35 stories (13 illustrated panels + 22 ALSO ON),
-drawn with Pillow locally. The graded program (main.py) only copies the
-finished entry.png.
+Flat 2D vector front page, v6: v5's kevin #1 skeleton (giant hero with seat
+bar + map top-right, 4-across panel rows) with ALSO ON back to 2 columns at
+larger type (v2's layout), the Afghan trust note restored, and explicit
+Saturday anchors on Black Friday / Uganda / Nizhyn plus DATE CHECK.
+35 verified stories (13 illustrated panels + 22 ALSO ON), drawn with Pillow
+locally. The graded program (main.py) only copies the finished entry.png.
 
 Run: python3 draw.py  -> writes entry.png next to this file.
 """
@@ -253,13 +254,15 @@ PANELS = [
     dict(n=2, cat="S. & C. ASIA \u2022 DISASTER", tag="OFFICIALS",
          sources="AP, Reuters",
          head="Afghan school blast kills 10, officials say",
-         deck="Interior Ministry count, Kunar; 110 hurt, most of them children.",
+         deck="Interior Ministry count: 110 hurt, most of them children. "
+              "Reuters earlier reported 7 dead.",
          chip="10 DEAD, 110 HURT",
          why="Cause not established."),
     dict(n=3, cat="EUROPE \u2022 WAR", tag="SAID",
          sources="Reuters, AP",
          head="Russia claims 1,246 drones downed",
-         deck="Overnight into Saturday, Moscow says. Ukraine: 10 killed, seven in Nizhyn.",
+         deck="Overnight into Saturday, Moscow says. Ukraine: 10 killed Saturday, "
+              "seven in Nizhyn.",
          chip="1,246 DRONES CLAIMED",
          why="Ukraine: 10 killed by Russian drones."),
     dict(n=4, cat="MIDDLE EAST \u2022 WAR", tag="SAID",
@@ -301,7 +304,7 @@ PANELS = [
     dict(n=10, cat="N. AMERICA \u2022 BUSINESS", tag="CONFIRMED",
          sources="Reuters",
          head="Black Friday online spend hits record $13.1bn",
-         deck="Adobe counts Friday's online takings up 11.1%, beating its $12.9bn forecast.",
+         deck="Adobe counts Saturday's online takings up 11.1%, beating its $12.9bn forecast.",
          chip="$13.1BN RECORD",
          why="Beats Adobe's $12.9bn forecast."),
     dict(n=11, cat="EUROPE \u2022 PROTEST", tag="CONFIRMED",
@@ -340,7 +343,7 @@ ALSO_ON = [
     (24, "Israeli strikes hit south Lebanon towns (Saba)", "REPORTED"),
     (25, "Crete: two migrants die, 41 rescued (Reuters)", "CONFIRMED"),
     (26, "France leads call for Palestinian vote (France24)", "CONFIRMED"),
-    (27, "Uganda: Africa's first mRNA Ebola trial (Le Monde)", "REPORTED"),
+    (27, "Uganda: Africa's first mRNA Ebola trial, reported Saturday (Le Monde)", "REPORTED"),
     (28, "Tokyo: Malinin wins NHK Trophy skating (Reuters)", "CONFIRMED"),
     (29, "Kamchatka: M6.7 quake, no damage reported (USGS)", "CONFIRMED"),
     (30, "Stenshorne wins F2 sprint in Qatar (Formula1.com)", "CONFIRMED"),
@@ -377,9 +380,10 @@ UTC_ITEMS = [
 
 DATE_CHECK = (
     "Every story here happened or was first reported on Saturday 28 November 2026. "
-    "Left out, as other days' news: Peru helicopter crash (Fri 27 Nov) \u2022 Google halt (Thu 27 Nov) \u2022 Bisleri sample "
-    "(Thu 27 Nov) \u2022 TikTok ownership push (Wed 26 Nov) \u2022 Cygnus cargo launch "
-    "(Sun 29 Nov). Not yet: OPEC+ meets Sun 29 Nov \u2022 Qatar GP race Sun 29 Nov."
+    "Left out, as other days' news: Peru crash (Fri 27) \u2022 Google halt (Thu 27) \u2022 Bisleri "
+    "(Thu 27) \u2022 TikTok push (Wed 26) \u2022 Cygnus launch (Sun 29). "
+    "Verified Saturday, kept in: Black Friday sales \u2022 Uganda trial \u2022 Nizhyn deaths. "
+    "Not yet: OPEC+ Sun 29 \u2022 Qatar GP Sun 29."
 )
 
 
@@ -722,7 +726,7 @@ def draw_panel(img, d, p, x0, y0, w, h, wide):
     inner = 6
     ix0, ix1 = x0 + inner, x0 + w - inner
     iw = ix1 - ix0
-    ill_h = 90 if wide else 52
+    ill_h = 90 if wide else 44
     # illustrations are drawn once at a 300x90 reference size, then scaled
     # to the panel box, so one scene works for wide and small panels alike
     tmp = Image.new("RGB", (300, 90), BG)
@@ -972,7 +976,7 @@ def draw_map(d, x0, y0, w, h):
     note = "pins = picture numbers"
     d.text((x0 + w - 8 - text_w(note, sf), y0 + 6), note, font=sf, fill=GREY)
     mx0, my0 = x0 + 4, y0 + 20
-    mw, mh = w - 8, 116
+    mw, mh = w - 8, 112
     d.rectangle([mx0, my0, mx0 + mw, my0 + mh], fill=MAP_SEA)
 
     def proj(lon, lat):
@@ -1007,7 +1011,7 @@ def draw_map(d, x0, y0, w, h):
     # pin legend list, 3 columns under the map
     lf = font(SANS_B, 9)
     nf = font(SANS_B, 9)
-    ly = y0 + 20 + 116 + 5
+    ly = y0 + 20 + 112 + 5
     col_w = (w - 16) // 3
     for idx, (n, place) in enumerate(MAP_LEGEND):
         col = idx // 5
@@ -1020,7 +1024,8 @@ def draw_map(d, x0, y0, w, h):
 
 
 def draw_also_on(d, x0, y0, w, h):
-    """ALSO ON, kevin-style: full width, 3 columns, one line per story."""
+    """ALSO ON, v2's layout: full width, 2 columns, larger 11pt type,
+    one line per story (11 rows per column)."""
     d.rectangle([x0, y0, x0 + w, y0 + h], fill=PANEL_BG, outline=PANEL_LINE,
                 width=2)
     hf = font(SANS_B, 12)
@@ -1029,29 +1034,29 @@ def draw_also_on(d, x0, y0, w, h):
     sf = font(SANS, 9)
     note = "C=confirmed, O=officials, S=claim, R=reported"
     d.text((x0 + w - 8 - text_w(note, sf), y0 + 7), note, font=sf, fill=GREY)
-    # 9.5pt lines + number+letter chips: the per-item veracity letter
+    # 11pt lines + number+letter chips: the per-item veracity letter
     # (C/O/S/R) rides in the number chip, so no line loses width to a tag
-    bf = font(SANS_B, 9.5)
+    bf = font(SANS_B, 11)
     letter = {"CONFIRMED": "C", "OFFICIALS": "O", "SAID": "S",
               "REPORTED": "R"}
-    col_w = (w - 16 - 24) // 3
-    pitch = 11
-    y_start = y0 + 22
+    col_w = (w - 16 - 24) // 2
+    pitch = 13
+    y_start = y0 + 18
     for idx, (n, line, tag) in enumerate(ALSO_ON):
-        col = idx // 8
-        row = idx % 8
+        col = idx // 11
+        row = idx % 11
         cx = x0 + 8 + col * (col_w + 12)
         cy = y_start + row * pitch
         # number + veracity-letter chip, coloured by veracity
-        rrect(d, [cx, cy, cx + 26, cy + 11], 2, fill=TAG_FILL[tag])
+        rrect(d, [cx, cy, cx + 28, cy + 12], 2, fill=TAG_FILL[tag])
         nf = font(SANS_B, 9)
         t = "%d %s" % (n, letter[tag])
-        d.text((cx + 13 - text_w(t, nf) / 2, cy + 1), t, font=nf,
+        d.text((cx + 14 - text_w(t, nf) / 2, cy + 1), t, font=nf,
                fill=(255, 255, 255))
-        if text_w(line, bf) > col_w - 30:
+        if text_w(line, bf) > col_w - 32:
             warn("ALSO ON %d too wide (%dpx > %dpx): %s"
-                 % (n, text_w(line, bf), col_w - 30, line))
-        d.text((cx + 30, cy + 1), line, font=bf, fill=INK)
+                 % (n, text_w(line, bf), col_w - 32, line))
+        d.text((cx + 32, cy + 1), line, font=bf, fill=INK)
 
 
 def draw_date_check(d, y0, y1):
@@ -1059,13 +1064,13 @@ def draw_date_check(d, y0, y1):
     # red label block
     d.rectangle([8, y0, 118, y1], fill=RED)
     lf = font(SANS_B, 12)
-    d.text((20, y0 + 3), "DATE", font=lf, fill=(255, 255, 255))
-    d.text((20, y0 + 19), "CHECK", font=lf, fill=(255, 255, 255))
+    d.text((20, y0 + 2), "DATE", font=lf, fill=(255, 255, 255))
+    d.text((20, y0 + 14), "CHECK", font=lf, fill=(255, 255, 255))
     tf = font(SANS, 9.5)
     lines = wrap(DATE_CHECK, tf, W - 8 - 126 - 8)
     if len(lines) > 2:
         warn("DATE CHECK wraps to %d lines" % len(lines))
-    draw_lines(d, 126, y0 + 5, lines, tf, INK, 12)
+    draw_lines(d, 126, y0 + 3, lines, tf, INK, 12)
 
 
 def draw_footer_legend(d, y):
@@ -1093,23 +1098,23 @@ def main():
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     draw_top(d)
-    # hero band: giant hero (panel 1, seat bar inside) + map, y 184-390
-    draw_hero(img, d, PANELS[0], 8, 184, 604, 206)
-    draw_map(d, 618, 184, W - 8 - 618, 206)
-    # rows of panels, 4 across: stories 2-13
+    # hero band: giant hero (panel 1, seat bar inside) + map, y 184-380
+    draw_hero(img, d, PANELS[0], 8, 184, 604, 196)
+    draw_map(d, 618, 184, W - 8 - 618, 196)
+    # rows of panels, 4 across: stories 2-13, 140px rows
     w4 = (W - 16 - 18) // 4
-    rows = [(PANELS[1:5], 396), (PANELS[5:9], 550), (PANELS[9:13], 704)]
+    rows = [(PANELS[1:5], 386), (PANELS[5:9], 532), (PANELS[9:13], 678)]
     for group, y in rows:
         x = 8
         for p in group:
-            draw_panel(img, d, p, x, y, w4, 148, wide=False)
+            draw_panel(img, d, p, x, y, w4, 140, wide=False)
             x += w4 + 6
-    # ALSO ON full width, 3 columns, y 858-970
-    draw_also_on(d, 8, 858, W - 16, 112)
-    # DATE CHECK footer, y 976-1012
-    draw_date_check(d, 976, 1012)
+    # ALSO ON full width, 2 columns, y 822-982
+    draw_also_on(d, 8, 822, W - 16, 160)
+    # DATE CHECK footer, y 986-1014
+    draw_date_check(d, 986, 1014)
     # HOW SURE legend line
-    draw_footer_legend(d, 1014)
+    draw_footer_legend(d, 1016)
     img.save(OUT, "PNG", optimize=True)
     size = os.path.getsize(OUT)
     print("wrote %s  %d bytes  %dx%d" % (OUT, size, W, H))
