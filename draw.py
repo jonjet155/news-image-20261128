@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Draw the news-image-20261128 entry: 'Saturday 28 November 2026'.
 
-Flat 2D vector front page, v6: v5's kevin #1 skeleton (giant hero with seat
-bar + map top-right, 4-across panel rows) with ALSO ON back to 2 columns at
-larger type (v2's layout), the Afghan trust note restored, and explicit
-Saturday anchors on Black Friday / Uganda / Nizhyn plus DATE CHECK.
+Flat 2D vector front page, v7: v6's kevin #1 skeleton (giant hero with seat
+bar + map top-right, 4-across panel rows) with the FULL v2 DATE CHECK text
+restored at 11pt (4 lines) and a real bottom margin under the HOW SURE strip
+(last ink row <= 1018). Footer stack rebalanced to pay for the taller
+DATE CHECK box: hero/map band 196->190px, panel rows 140->133px with
+38px illustrations, ALSO ON pitch 13->12px and 160->154px.
 35 verified stories (13 illustrated panels + 22 ALSO ON), drawn with Pillow
 locally. The graded program (main.py) only copies the finished entry.png.
 
@@ -380,10 +382,14 @@ UTC_ITEMS = [
 
 DATE_CHECK = (
     "Every story here happened or was first reported on Saturday 28 November 2026. "
-    "Left out, as other days' news: Peru crash (Fri 27) \u2022 Google halt (Thu 27) \u2022 Bisleri "
-    "(Thu 27) \u2022 TikTok push (Wed 26) \u2022 Cygnus launch (Sun 29). "
+    "Left out, as other days' news: Peru helicopter crash (Fri 27 Nov) \u2022 Google "
+    "datacentre halt (Thu 27 Nov) \u2022 Bisleri water sample (Thu 27 Nov) \u2022 TikTok "
+    "ownership push (Wed 26 Nov) \u2022 Cygnus cargo launch (Sun 29 Nov) \u2022 "
+    "Timberwolves 133-94 Mavericks (12 Nov). "
     "Verified Saturday, kept in: Black Friday sales \u2022 Uganda trial \u2022 Nizhyn deaths. "
-    "Not yet: OPEC+ Sun 29 \u2022 Qatar GP Sun 29."
+    "Not yet: OPEC+ meets Sun 29 Nov \u2022 Qatar GP race Sun 29 Nov \u2022 "
+    "Netanyahu-Eisenkot talks continue Sun 29 Nov. "
+    "Markets were closed on Saturday: no closing prices shown."
 )
 
 
@@ -726,7 +732,7 @@ def draw_panel(img, d, p, x0, y0, w, h, wide):
     inner = 6
     ix0, ix1 = x0 + inner, x0 + w - inner
     iw = ix1 - ix0
-    ill_h = 90 if wide else 44
+    ill_h = 90 if wide else 38
     # illustrations are drawn once at a 300x90 reference size, then scaled
     # to the panel box, so one scene works for wide and small panels alike
     tmp = Image.new("RGB", (300, 90), BG)
@@ -852,7 +858,7 @@ def draw_hero(img, d, p, x0, y0, w, h):
     if len(head_lines) > 2:
         warn("hero headline wraps to %d lines: %s" % (len(head_lines), p["head"]))
     y = draw_lines(d, tx, y, head_lines, head_f, INK, 32)
-    y += 6
+    y += 4
     # Chiang / Shen labels above the seat bar, kevin-style
     lab_f = font(SANS_B, 11)
     d.text((tx, y), "Chiang, KMT: 53.7%", font=lab_f, fill=INK)
@@ -875,13 +881,13 @@ def draw_hero(img, d, p, x0, y0, w, h):
             d.text((xx + (swd - text_w(label, lf2)) / 2, y + 2), label,
                    font=lf2, fill=(255, 255, 255))
         xx += swd
-    y += bh + 8
+    y += bh + 6
     deck_f = font(SANS, 11)
     deck_lines = wrap(p["deck"], deck_f, twd)
     if len(deck_lines) > 2:
         warn("hero deck wraps to %d lines" % len(deck_lines))
     y = draw_lines(d, tx, y, deck_lines, deck_f, INK, 14)
-    y += 5
+    y += 4
     why_b = font(SANS_B, 10)
     why_f = font(SANS, 10)
     label = "WHY IT MATTERS  "
@@ -891,7 +897,7 @@ def draw_hero(img, d, p, x0, y0, w, h):
         warn("hero why wraps to %d lines" % len(why_lines))
     d.text((tx, y), label, font=why_b, fill=RED)
     y = draw_lines(d, tx + lw, y, why_lines, why_f, INK, 13)
-    y += 5
+    y += 4
     src2_f = font(SANS, 9)
     d.text((tx, y), "16:20 UTC count final", font=src2_f, fill=GREY)
     if y > y0 + h - 4:
@@ -1040,7 +1046,7 @@ def draw_also_on(d, x0, y0, w, h):
     letter = {"CONFIRMED": "C", "OFFICIALS": "O", "SAID": "S",
               "REPORTED": "R"}
     col_w = (w - 16 - 24) // 2
-    pitch = 13
+    pitch = 12
     y_start = y0 + 18
     for idx, (n, line, tag) in enumerate(ALSO_ON):
         col = idx // 11
@@ -1061,16 +1067,16 @@ def draw_also_on(d, x0, y0, w, h):
 
 def draw_date_check(d, y0, y1):
     d.rectangle([8, y0, W - 8, y1], fill=PANEL_BG, outline=RED, width=2)
-    # red label block
+    # red label block, label vertically centred in the taller v7 box
     d.rectangle([8, y0, 118, y1], fill=RED)
     lf = font(SANS_B, 12)
-    d.text((20, y0 + 2), "DATE", font=lf, fill=(255, 255, 255))
-    d.text((20, y0 + 14), "CHECK", font=lf, fill=(255, 255, 255))
-    tf = font(SANS, 9.5)
+    d.text((20, y0 + 15), "DATE", font=lf, fill=(255, 255, 255))
+    d.text((20, y0 + 27), "CHECK", font=lf, fill=(255, 255, 255))
+    tf = font(SANS, 11)
     lines = wrap(DATE_CHECK, tf, W - 8 - 126 - 8)
-    if len(lines) > 2:
+    if len(lines) > 4:
         warn("DATE CHECK wraps to %d lines" % len(lines))
-    draw_lines(d, 126, y0 + 3, lines, tf, INK, 12)
+    draw_lines(d, 126, y0 + 3, lines, tf, INK, 13)
 
 
 def draw_footer_legend(d, y):
@@ -1087,7 +1093,7 @@ def draw_footer_legend(d, y):
         d.rectangle([x, y + 1, x + 8, y + 9], fill=TAG_FILL[tag])
         d.text((x + 11, y), desc, font=bf, fill=INK)
         x += 11 + text_w(desc, bf) + 10
-    tail = "\u2022  all art drawn, not photographed  \u2022  times are UTC  \u2022  markets closed Saturday, no closing prices shown"
+    tail = "\u2022  all art drawn, not photographed  \u2022  times are UTC"
     d.text((x, y), tail, font=bf, fill=GREY)
     if x + text_w(tail, bf) > W - 8:
         warn("footer legend too wide: %dpx" % (x + text_w(tail, bf)))
@@ -1098,23 +1104,23 @@ def main():
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     draw_top(d)
-    # hero band: giant hero (panel 1, seat bar inside) + map, y 184-380
-    draw_hero(img, d, PANELS[0], 8, 184, 604, 196)
-    draw_map(d, 618, 184, W - 8 - 618, 196)
-    # rows of panels, 4 across: stories 2-13, 140px rows
+    # hero band: giant hero (panel 1, seat bar inside) + map, y 184-374
+    draw_hero(img, d, PANELS[0], 8, 184, 604, 190)
+    draw_map(d, 618, 184, W - 8 - 618, 190)
+    # rows of panels, 4 across: stories 2-13, 133px rows
     w4 = (W - 16 - 18) // 4
-    rows = [(PANELS[1:5], 386), (PANELS[5:9], 532), (PANELS[9:13], 678)]
+    rows = [(PANELS[1:5], 378), (PANELS[5:9], 515), (PANELS[9:13], 652)]
     for group, y in rows:
         x = 8
         for p in group:
-            draw_panel(img, d, p, x, y, w4, 140, wide=False)
+            draw_panel(img, d, p, x, y, w4, 133, wide=False)
             x += w4 + 6
-    # ALSO ON full width, 2 columns, y 822-982
-    draw_also_on(d, 8, 822, W - 16, 160)
-    # DATE CHECK footer, y 986-1014
-    draw_date_check(d, 986, 1014)
-    # HOW SURE legend line
-    draw_footer_legend(d, 1016)
+    # ALSO ON full width, 2 columns, y 789-943
+    draw_also_on(d, 8, 789, W - 16, 154)
+    # DATE CHECK footer, y 947-1005
+    draw_date_check(d, 947, 1005)
+    # HOW SURE legend line (ink to y+9; y=1007 -> last ink 1016, 7px clear)
+    draw_footer_legend(d, 1007)
     img.save(OUT, "PNG", optimize=True)
     size = os.path.getsize(OUT)
     print("wrote %s  %d bytes  %dx%d" % (OUT, size, W, H))
