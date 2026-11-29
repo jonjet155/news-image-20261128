@@ -322,9 +322,9 @@ PANELS = [
 ALSO_ON = [
     # (number, line text, veracity) -- line = bold place + headline + (source)
     (14, "South Africa buries Mlambo-Ngcuka (Presidency)", "CONFIRMED"),
-    (15, "Gaza: funerals for two MSF guards killed (Reuters)", "REPORTED"),
+    (15, "Funerals for two MSF guards killed Fri (Reuters, MSF)", "REPORTED"),
     (16, "Honduras bus plunges into ravine, 9 dead (Reuters)", "CONFIRMED"),
-    (17, "Albanese flies to Mexico after Costa Rica bar (AP)", "CONFIRMED"),
+    (17, "Albanese leaves Costa Rica for Mexico, entry bar (AP)", "CONFIRMED"),
     (18, "LA: magnitude 5.0 quake off Manhattan Beach (USGS)", "CONFIRMED"),
     (19, "College Board hack exposes student data (Reuters)", "CONFIRMED"),
     (20, "Brentford win 4-0 at Manchester United (Reuters)", "CONFIRMED"),
@@ -335,7 +335,7 @@ ALSO_ON = [
     (25, "Crete: two migrants die, 41 rescued (Reuters)", "CONFIRMED"),
     (26, "France leads call for Palestinian vote (France24)", "CONFIRMED"),
     (27, "Uganda: Africa's first mRNA Ebola trial (Le Monde)", "REPORTED"),
-    (28, "Peru military helicopter crash kills eight (BBC)", "REPORTED"),
+    (28, "Tokyo: Malinin wins NHK Trophy skating (Reuters)", "CONFIRMED"),
     (29, "Kamchatka: M6.7 quake, no damage reported (USGS)", "CONFIRMED"),
     (30, "Stenshorne wins F2 sprint in Qatar (Formula1.com)", "CONFIRMED"),
     (31, "Trump calls storm 'Act of God' in golf row (NBC)", "REPORTED"),
@@ -349,7 +349,7 @@ NUMBERS = [
     ("53.7%", "KMT's vote in Taipei"),
     ("110", "hurt in Kunar blast"),
     ("1,246", "drones: Russia's claim"),
-    ("12 yrs", "of Labor end, Victoria"),
+    ("12 yrs", "of Labor rule ends, Victoria"),
     ("18-3", "sea tribunal ruling"),
     ("100th", "Macy's parade, NYC"),
 ]
@@ -371,7 +371,7 @@ UTC_ITEMS = [
 
 DATE_CHECK = (
     "Every story here happened or was first reported on Saturday 28 November 2026. "
-    "Left out, as other days' news: Google datacentre halt (Thu 27 Nov) \u2022 Bisleri water "
+    "Left out, as other days' news: Peru helicopter crash (Fri 27 Nov) \u2022 Google datacentre halt (Thu 27 Nov) \u2022 Bisleri water "
     "sample (Thu 27 Nov) \u2022 TikTok ownership push (Wed 26 Nov) \u2022 Cygnus cargo launch "
     "(Sun 29 Nov) \u2022 Timberwolves 133-94 Mavericks (12 Nov). Not yet: OPEC+ meets Sun "
     "29 Nov \u2022 Qatar GP race Sun 29 Nov \u2022 Netanyahu-Eisenkot talks continue Sun "
@@ -926,9 +926,13 @@ def draw_also_on(d, x0, y0, w, h):
     t = "ALSO ON SATURDAY 28 NOVEMBER \u2014 22 MORE DATED STORIES"
     d.text((x0 + 8, y0 + 5), t, font=hf, fill=INK)
     sf = font(SANS, 9)
-    note = "each names its source"
+    note = "C=confirmed, O=officials, S=claim, R=reported"
     d.text((x0 + w - 8 - text_w(note, sf), y0 + 7), note, font=sf, fill=GREY)
-    bf = font(SANS_B, 10)
+    # 9.5pt lines + number+letter chips: the per-item veracity letter
+    # (C/O/S/R) rides in the number chip, so no line loses width to a tag
+    bf = font(SANS_B, 9.5)
+    letter = {"CONFIRMED": "C", "OFFICIALS": "O", "SAID": "S",
+              "REPORTED": "R"}
     col_w = (w - 16 - 12) // 2
     pitch = 13.8
     y_start = y0 + 24
@@ -937,16 +941,16 @@ def draw_also_on(d, x0, y0, w, h):
         row = idx % 11
         cx = x0 + 8 + col * (col_w + 12)
         cy = y_start + row * pitch
-        # number chip coloured by veracity
-        rrect(d, [cx, cy, cx + 14, cy + 12], 2, fill=TAG_FILL[tag])
+        # number + veracity-letter chip, coloured by veracity
+        rrect(d, [cx, cy, cx + 26, cy + 12], 2, fill=TAG_FILL[tag])
         nf = font(SANS_B, 9)
-        t = str(n)
-        d.text((cx + 7 - text_w(t, nf) / 2, cy + 1), t, font=nf,
+        t = "%d %s" % (n, letter[tag])
+        d.text((cx + 13 - text_w(t, nf) / 2, cy + 1), t, font=nf,
                fill=(255, 255, 255))
-        if text_w(line, bf) > col_w - 18:
+        if text_w(line, bf) > col_w - 30:
             warn("ALSO ON %d too wide (%dpx > %dpx): %s"
-                 % (n, text_w(line, bf), col_w - 18, line))
-        d.text((cx + 18, cy + 1), line, font=bf, fill=INK)
+                 % (n, text_w(line, bf), col_w - 30, line))
+        d.text((cx + 30, cy + 1), line, font=bf, fill=INK)
 
 
 def draw_date_check(d, y0, y1):
