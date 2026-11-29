@@ -238,79 +238,93 @@ MAP_LEGEND = [
 # ("Sat 28 Nov" where no specific UTC time is verified — never invented).
 PANELS = [
     dict(n=1, cat="EAST ASIA \u2022 ELECTION", tag="CONFIRMED",
-         sources="AP, CNA tally", time="16:20 UTC count final",
+         sources="AP, CNA tally, Reuters", time="16:20 UTC count final",
          head="KMT holds Taipei as Taiwan votes",
          deck="Chiang Wan-an wins a second term in Taipei; voters back the "
               "nuclear referendum. KMT keeps 11 of 22 cities and counties.",
          chip="53.7% IN TAIPEI",
+         caption="Taipei says 33 Chinese aircraft and 8 warships were near "
+                 "Taiwan in the 24 h to vote day",
          seats=(11, 1, 10),
          why="KMT keeps Taipei and 11 of 22 seats."),
     dict(n=2, cat="S. & C. ASIA \u2022 DISASTER", tag="OFFICIALS",
-         sources="AP, Reuters", time="\u224805:00 UTC",
+         sources="AP, Reuters, CNN", time="\u224805:30 UTC",
          head="Afghan school blast kills 10, officials say",
          deck="Interior Ministry count: 110 hurt, most of them children. "
               "Reuters earlier reported 7 dead.",
+         detail="Explosives store blew up, officials say",
          chip="10 DEAD, 110 HURT"),
     dict(n=3, cat="E. EUROPE \u2022 WAR", tag="SAID",
-         sources="Reuters, AP", time="Overnight",
+         sources="Reuters, AP", time="Overnight into Sat",
          head="Russia claims 1,246 drones downed",
          deck="Overnight into Saturday, Moscow says. Ukraine: 10 killed "
               "Saturday, seven in Nizhyn.",
+         detail="Unverified; 400+ aimed at Moscow",
          chip="1,246 DRONES CLAIMED"),
     dict(n=4, cat="MIDDLE EAST \u2022 WAR", tag="SAID",
-         sources="Al Jazeera, CBS", time="Sat 28 Nov",
+         sources="Al Jazeera, CBS, Tasnim", time="Sat 28 Nov",
          head="Iran war: Hormuz stays shut as drone downed",
          deck="Army says it downed a recon drone; Houthi missile attacks "
               "intercepted.",
+         detail="Strait shut since war began, 28 Feb",
          chip="STRAIT STAYS SHUT"),
     dict(n=5, cat="OCEANIA \u2022 ELECTION", tag="CONFIRMED",
-         sources="AAP, Xinhua", time="09:30 UTC",
+         sources="AAP, Xinhua, ABC", time="09:30 UTC",
          head="Victoria votes Labor out after 12 years",
          deck="Liberals win a majority; Premier Carroll loses his own seat.",
+         detail="Jess Wilson, 36, first woman elected premier",
          chip="12 YEARS"),
     dict(n=6, cat="S. ATLANTIC \u2022 LAW", tag="CONFIRMED",
-         sources="Reuters, ITLOS", time="Sat 28 Nov",
+         sources="Reuters, ITLOS, UN News", time="Sat 28 Nov",
          head="Tribunal rejects Argentina on Falklands oil",
          deck="Judges vote 18-3 not to halt UK drilling at Sea Lion.",
+         detail="Sea Lion holds 1.7bn barrels; first oil 2028",
          chip="18-3 RULING"),
     dict(n=7, cat="SE ASIA \u2022 WAR", tag="REPORTED",
          sources="AFP, BBC", time="Sat 28 Nov",
          head="Myanmar air strike hits a wedding",
          deck="Witnesses: about 20 dead at Moe Bye. Toll disputed; more "
               "strikes that day.",
+         detail="21 dead, incl. 5 children, aid group says",
          chip="WEDDING HIT"),
     dict(n=8, cat="MIDDLE EAST \u2022 POLITICS", tag="SAID",
-         sources="Reuters, CNN", time="Sat 28 Nov",
+         sources="Reuters, CNN, The Times", time="Sat 28 Nov",
          head="Netanyahu offers rival Eisenkot first turn",
          deck="Made on X; Eisenkot has not accepted. Talks continue Sunday.",
+         detail="Eisenkot holds the mandate to 6 Dec",
          chip="UNITY OFFER"),
     dict(n=9, cat="N. AMERICA \u2022 CULTURE", tag="CONFIRMED",
-         sources="AP", time="13:30 UTC",
+         sources="AP, NBC", time="13:30 UTC",
          head="Macy's 100th parade marches, two days late",
          deck="New York: first postponement ever (AP). Storm-delayed from "
               "Thursday.",
+         detail="1,000 clowns march; LL Cool J joins",
          chip="100TH PARADE"),
     dict(n=10, cat="N. AMERICA \u2022 BUSINESS", tag="CONFIRMED",
-         sources="Reuters", time="Sat 28 Nov",
+         sources="Reuters, Adobe", time="Sat 28 Nov",
          head="Black Friday online spend hits record $13.1bn",
-         deck="Adobe counts Saturday's online takings up 11.1%, beating its "
+         deck="Adobe counts Friday's online takings up 11.1%, beating its "
               "$12.9bn forecast.",
+         detail="AI traffic doubles; BNPL $800m",
          chip="$13.1BN RECORD"),
     dict(n=11, cat="W. EUROPE \u2022 PROTEST", tag="CONFIRMED",
          sources="Reuters, Al Jazeera", time="Sat 28 Nov",
          head="Albania protests turn violent",
          deck="Tirana, Independence Day: protesters hurl firecrackers at "
               "police; an officer set ablaze.",
+         detail="19 hurt, incl. 6 police + 4 journalists",
          chip="TIRANA"),
     dict(n=12, cat="LATIN AMERICA \u2022 SPORT", tag="CONFIRMED",
-         sources="Flashscore, ESPN", time="20:00 UTC",
+         sources="Flashscore, ESPN, Reuters", time="20:00 UTC kick-off",
          head="Palmeiras win the Copa Libertadores",
          deck="Sosa scores v Estudiantes, Montevideo; 1-0, fourth title.",
+         detail="Sosa scores in minute 52, off Arias",
          chip="1-0 \u2022 4TH TITLE"),
     dict(n=13, cat="SPACE \u2022 SCIENCE", tag="CONFIRMED",
          sources="Xinhua, China Daily", time="Sat 28 Nov",
          head="Tiangong crews hand over in orbit",
          deck="Shenzhou-23 and Shenzhou-24 crews complete in-orbit handover.",
+         detail="First foreign guest: Pakistan's Zeeshan Ali",
          chip="CREW HANDOVER"),
 ]
 
@@ -733,14 +747,14 @@ def num_badge(d, x, y, n, r=11):
 
 def draw_panel(img, d, p, x0, y0, w, h):
     """Small panel, kevin's proven form: illustration strip, region line,
-    bold headline (2 lines), short deck (2 lines), time + source line.
-    NO why-lines on small panels."""
+    bold headline (2 lines), short deck (2 lines) + one bold detail line,
+    time + source line. NO why-lines on small panels."""
     d.rectangle([x0, y0, x0 + w, y0 + h], fill=PANEL_BG, outline=PANEL_LINE,
                 width=2)
     inner = 6
     ix0, ix1 = x0 + inner, x0 + w - inner
     iw = ix1 - ix0
-    ill_h = 46
+    ill_h = 38
     tmp = Image.new("RGB", (300, 90), BG)
     td = ImageDraw.Draw(tmp)
     draw_illustration(td, p["n"], 0, 0, 300, 90)
@@ -760,7 +774,7 @@ def draw_panel(img, d, p, x0, y0, w, h):
     num_badge(d, x0 + 6, y0 + 6, p["n"], r=10)
     # region line (terracotta caps)
     cat_f = font(SANS_B, 9)
-    y = y0 + 2 + ill_h + 4
+    y = y0 + 2 + ill_h + 3
     d.text((ix0, y), p["cat"], font=cat_f, fill=TERRA)
     y += 13
     # headline, 2 lines max
@@ -769,7 +783,7 @@ def draw_panel(img, d, p, x0, y0, w, h):
     if len(head_lines) > 2:
         warn("panel %d headline wraps to %d lines: %s"
              % (p["n"], len(head_lines), p["head"]))
-    y = draw_lines(d, ix0, y, head_lines, head_f, INK, 17)
+    y = draw_lines(d, ix0, y, head_lines, head_f, INK, 16)
     y += 2
     # deck, 2 lines max, ~70-90 chars
     deck_f = font(SANS, 10)
@@ -777,7 +791,14 @@ def draw_panel(img, d, p, x0, y0, w, h):
     if len(deck_lines) > 2:
         warn("panel %d deck wraps to %d lines: %s"
              % (p["n"], len(deck_lines), p["deck"]))
-    y = draw_lines(d, ix0, y, deck_lines, deck_f, INK, 12)
+    y = draw_lines(d, ix0, y, deck_lines, deck_f, INK, 11)
+    # detail line, bold (kevin form): one concrete extra fact, 1 line
+    det_f = font(SANS_B, 10)
+    if text_w(p["detail"], det_f) > iw:
+        warn("panel %d detail too wide (%dpx > %dpx): %s"
+             % (p["n"], text_w(p["detail"], det_f), iw, p["detail"]))
+    d.text((ix0, y), p["detail"], font=det_f, fill=INK)
+    y += 11
     # time + source line, pinned to the panel bottom
     src_f = font(SANS, 9)
     d.text((ix0, y0 + h - 14), "%s \u2022 %s" % (p["time"], p["sources"]),
@@ -788,15 +809,22 @@ def draw_panel(img, d, p, x0, y0, w, h):
 
 def draw_hero(img, d, p, x0, y0, w, h):
     """Giant hero (kevin skeleton): illustration left, text right,
-    seat bar inside. Panel 1 only."""
+    seat bar inside, one factual caption line under the image.
+    Panel 1 only."""
     d.rectangle([x0, y0, x0 + w, y0 + h], fill=PANEL_BG, outline=PANEL_LINE,
                 width=2)
-    ill_w, ill_h = 228, h - 4
+    ill_w, ill_h = 228, h - 4 - 26
     tmp = Image.new("RGB", (300, ill_h), BG)
     td = ImageDraw.Draw(tmp)
     draw_illustration(td, p["n"], 0, 0, 300, ill_h)
     tmp = tmp.resize((ill_w, ill_h), Image.LANCZOS)
     img.paste(tmp, (x0 + 2, y0 + 2))
+    # factual caption under the hero image (kevin form), 2 lines max
+    cap_f = font(SANS, 9)
+    cap_lines = wrap(p["caption"], cap_f, ill_w)
+    if len(cap_lines) > 2:
+        warn("hero caption wraps to %d lines" % len(cap_lines))
+    draw_lines(d, x0 + 2, y0 + 2 + ill_h + 3, cap_lines, cap_f, INK, 11)
     # number badge top-left; veracity tag bottom-right of the illustration
     # (top-right would cover the Taipei 101 spire)
     num_badge(d, x0 + 6, y0 + 6, p["n"], r=11)
