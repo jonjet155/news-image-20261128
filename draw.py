@@ -226,7 +226,7 @@ PINS = {
     7: (97.0, 19.8),     # Moe Bye, Myanmar
     8: (35.3, 32.0),     # Israel
     9: (-74.0, 40.7),    # New York
-    10: (-98.0, 39.0),   # central USA
+    10: (24.0, 35.2),    # Crete
     11: (20.3, 41.5),    # Tirana
     12: (-57.5, -34.8),  # Montevideo
 }
@@ -293,12 +293,12 @@ PANELS = [
          deck="New York: first postponement ever (AP). Storm-delayed from Thursday.",
          chip="100TH PARADE",
          why="The first postponement in the parade's 100 years."),
-    dict(n=10, cat="N. AMERICA \u2022 BUSINESS", tag="CONFIRMED",
-         sources="Reuters",
-         head="Black Friday online spend hits record $13.1bn",
-         deck="Adobe counts Friday's online takings up 11.1%, beating its $12.9bn forecast.",
-         chip="$13.1BN RECORD",
-         why="Online spending beats Adobe's $12.9bn forecast."),
+    dict(n=10, cat="EUROPE \u2022 MIGRATION", tag="OFFICIALS",
+         sources="Reuters, Al Jazeera",
+         head="More than 1,200 migrants reach Crete in a day",
+         deck="Two die off Gavdos; 41 rescued near Crete, coast guard says.",
+         chip="1,200+ IN A DAY",
+         why="More than 1,200 people reached Crete in a single day."),
     dict(n=11, cat="EUROPE \u2022 PROTEST", tag="CONFIRMED",
          sources="Reuters, Al Jazeera",
          head="Albania protests turn violent",
@@ -333,7 +333,7 @@ ALSO_ON = [
     (22, "Sudan blames neighbours for RSF (Sudan Tribune)", "OFFICIALS"),
     (23, "Congo: Lubanga launches new offensive (Le Monde)", "REPORTED"),
     (24, "Israeli strikes hit south Lebanon towns (Saba)", "REPORTED"),
-    (25, "Crete: two migrants die, 41 rescued (Reuters)", "CONFIRMED"),
+    (25, "Riyadh: Saudi says Houthi missile downed (AP)", "SAID"),
     (26, "France leads call for Palestinian vote (France24)", "CONFIRMED"),
     (27, "Uganda: Africa's first mRNA Ebola trial (Le Monde)", "REPORTED"),
     (28, "Tokyo: Malinin wins NHK Trophy skating (Reuters)", "CONFIRMED"),
@@ -360,8 +360,8 @@ NUMBERS = [
 ]
 
 REGIONS = [
-    ("N. AMERICA", 5), ("LATIN AMERICA", 3), ("EUROPE", 9),
-    ("MIDDLE EAST", 7), ("AFRICA", 7), ("S. & C. ASIA", 2),
+    ("N. AMERICA", 4), ("LATIN AMERICA", 3), ("EUROPE", 9),
+    ("MIDDLE EAST", 8), ("AFRICA", 7), ("S. & C. ASIA", 2),
     ("EAST ASIA", 2), ("SE ASIA", 1), ("OCEANIA", 1), ("SPACE", 1),
     ("S. ATLANTIC", 1),
 ]
@@ -381,7 +381,7 @@ DATE_CHECK = (
     "Every story here happened or was first reported on Saturday 28 November 2026. "
     "Left out, as other days' news: Peru helicopter crash (Fri 27 Nov) \u2022 Google datacentre halt (Thu 27 Nov) \u2022 Bisleri water "
     "sample (Thu 27 Nov) \u2022 TikTok ownership push (Wed 26 Nov) \u2022 Cygnus cargo launch "
-    "(Sun 29 Nov) \u2022 Timberwolves 133-94 Mavericks (12 Nov). Not yet: OPEC+ meets Sun "
+    "(Sun 29 Nov) \u2022 Black Friday shopping day (Fri 27 Nov). Not yet: OPEC+ meets Sun "
     "29 Nov \u2022 Qatar GP race Sun 29 Nov \u2022 Netanyahu-Eisenkot talks continue Sun "
     "29 Nov. Markets were closed on Saturday: no closing prices shown."
 )
@@ -616,24 +616,35 @@ def draw_illustration(d, n, x0, y0, w, h):
         # crowd dots
         for cx in range(10, w - 8, 14):
             d.ellipse([x0 + cx, y1 - 10, x0 + cx + 7, y1 - 3], fill=INK)
-    elif n == 10:  # Black Friday: shopping bags + rising bars
-        d.rectangle([x0, y0, x1, y1], fill=(226, 238, 222))
-        # rising bar chart
-        base = y1 - 12
-        for i, bh in enumerate([14, 22, 30, 42]):
-            bx = x0 + 16 + i * 26
-            d.rectangle([bx, base - bh, bx + 18, base], fill=TEAL, outline=INK,
-                        width=1)
-        d.line([x0 + 12, base - 48, x0 + 110, base - 52], fill=RED, width=3)
-        d.polygon([(x0 + 104, base - 58), (x0 + 116, base - 52),
-                   (x0 + 104, base - 46)], fill=RED)
-        # shopping bags
-        for bx, bc in [(120, RED), (156, MUSTARD)]:
-            d.rectangle([x0 + bx, y0 + h - 46, x0 + bx + 34, y0 + h - 8],
-                        fill=bc, outline=INK, width=2)
-            d.arc([x0 + bx + 7, y0 + h - 58, x0 + bx + 27, y0 + h - 38],
-                  180, 360, fill=INK, width=2)
-        d.text((x0 + 126, y0 + h - 38), "$", font=font(SANS_B, 16), fill=(255, 255, 255))
+    elif n == 10:  # Crete: sea rescue, orange boat, coast hills
+        d.rectangle([x0, y0, x1, y0 + 34], fill=(214, 232, 240))
+        d.ellipse([x0 + w - 40, y0 + 6, x0 + w - 12, y0 + 34],
+                  fill=(255, 190, 90), outline=INK, width=1)
+        # distant Cretan hills along the horizon
+        d.polygon([(x0, y0 + 34), (x0 + 90, y0 + 14), (x0 + 190, y0 + 34)],
+                  fill=(190, 175, 140), outline=INK)
+        d.polygon([(x0 + 150, y0 + 34), (x0 + 240, y0 + 20), (x1, y0 + 34)],
+                  fill=(175, 160, 125), outline=INK)
+        d.rectangle([x0, y0 + 34, x1, y1], fill=(52, 120, 168))
+        for wy in (48, 64, 80):
+            d.line([x0 + 8, y0 + wy, x0 + w - 8, y0 + wy],
+                   fill=(255, 255, 255), width=2)
+        # rescue boat: orange hull, white cabin, three figures
+        bx, by = x0 + 62, y0 + 48
+        d.polygon([(bx, by), (bx + 128, by), (bx + 116, by + 20),
+                   (bx + 12, by + 20)], fill=(217, 79, 48), outline=INK,
+                  width=2)
+        d.rectangle([bx + 44, by - 14, bx + 84, by], fill=(255, 255, 255),
+                    outline=INK, width=2)
+        for fx in (bx + 18, bx + 96, bx + 112):
+            d.ellipse([fx, by - 12, fx + 10, by - 2], fill=(232, 190, 150),
+                      outline=INK, width=1)
+            d.rectangle([fx - 1, by - 2, fx + 11, by + 6], fill=(29, 43, 69),
+                        outline=INK, width=1)
+        # lifebuoy floating right
+        lx, ly = x0 + w - 52, y0 + 62
+        d.ellipse([lx, ly, lx + 22, ly + 22], outline=(255, 255, 255), width=4)
+        d.ellipse([lx, ly, lx + 22, ly + 22], outline=(217, 79, 48), width=2)
     elif n == 11:  # Albania protest: crowd, shield, sparks
         d.rectangle([x0, y0, x1, y1], fill=(232, 222, 200))
         d.rectangle([x0, y0 + h * 0.62, x1, y1], fill=(200, 188, 160))
@@ -801,7 +812,7 @@ def draw_top(d):
     d.rectangle([0, 0, W, 20], fill=NAVY)
     f = font(SANS_B, 10)
     t = ("THE WORLD IN ONE DAY  \u2022  39 DATED STORIES  \u2022  11 REGIONS  "
-         "\u2022  18 FIELDS  \u2022  ALL FROM SATURDAY 28 NOVEMBER 2026")
+         "\u2022  17 FIELDS  \u2022  ALL FROM SATURDAY 28 NOVEMBER 2026")
     d.text(((W - text_w(t, f)) / 2, 4), t, font=f, fill=(255, 255, 255))
     # masthead
     mf = font(SERIF_B, 58)
