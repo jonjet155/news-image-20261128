@@ -590,9 +590,12 @@ def draw_illustration(d, n, x0, y0, w, h):
     elif n == 9:  # Macy's parade: buildings, balloons, confetti
         d.rectangle([x0, y0, x1, y1], fill=(214, 232, 240))
         skyline(d, x0 + 4, y1, [34, 48, 30, 44, 36], 34, (140, 155, 170))
-        # big red star balloon
-        burst(d, x0 + 70, y0 + 30, 26, RED)
-        d.ellipse([x0 + 58, y0 + 18, x0 + 82, y0 + 42], fill=(255, 120, 110))
+        # big red round balloon with highlight
+        d.ellipse([x0 + 48, y0 + 8, x0 + 96, y0 + 52], fill=RED, outline=INK,
+                  width=2)
+        d.ellipse([x0 + 58, y0 + 14, x0 + 72, y0 + 28],
+                  fill=(255, 120, 110))
+        d.line([x0 + 72, y0 + 52, x0 + 66, y0 + 68], fill=INK, width=1)
         # yellow round balloon
         d.ellipse([x0 + w - 62, y0 + 14, x0 + w - 18, y0 + 50],
                   fill=MUSTARD, outline=INK, width=2)
