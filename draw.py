@@ -886,7 +886,7 @@ def draw_map(d, x0, y0, w, h):
     note = "pins 1\u201312 on the map \u2022 13 in orbit"
     d.text((x0 + w - 8 - text_w(note, sf), y0 + 6), note, font=sf, fill=GREY)
     mx0, my0 = x0 + 4, y0 + 22
-    mw, mh = w - 8, h - 22 - 58
+    mw, mh = w - 8, h - 22 - 34
     d.rectangle([mx0, my0, mx0 + mw, my0 + mh], fill=MAP_SEA)
 
     def proj(lon, lat):
@@ -918,15 +918,6 @@ def draw_map(d, x0, y0, w, h):
                 outline=INK, width=1)
     d.rectangle([sx + 20, sy + 4, sx + 30, sy + 10], fill=(120, 120, 140),
                 outline=INK, width=1)
-    # named pin legend (kevin + makewin name every pin; v2's pins were
-    # numbers only). Two compact lines between map and HOW SURE.
-    pf2 = font(SANS, 8)
-    leg1 = "1 Taipei  2 Kunar  3 Nizhyn  4 Hormuz  5 Melbourne  6 Falklands"
-    leg2 = "7 Moe Bye  8 Israel  9 New York  10 USA  11 Tirana  12 Montevideo"
-    for i, leg in enumerate((leg1, leg2)):
-        if text_w(leg, pf2) > w - 16:
-            warn("map legend line %d too wide: %dpx" % (i + 1, text_w(leg, pf2)))
-        d.text((x0 + 8, y0 + h - 56 + i * 12), leg, font=pf2, fill=INK)
     # HOW SURE legend
     ly = y0 + h - 32
     d.line([x0 + 8, ly, x0 + w - 8, ly], fill=LIGHT_LINE, width=1)
