@@ -194,7 +194,7 @@ TAIWAN = [
     (120.5, 22.5), (121, 23.5), (121.5, 25), (121, 25.5), (120.5, 24),
     (120.3, 23),
 ]
-FALKLANDS = [(-61, -51), (-58, -51), (-57.5, -52), (-59, -52.5), (-61, -52)]
+FALKLANDS = [(-62.0, -50.5), (-57.2, -50.5), (-56.4, -52.2), (-58.8, -53.0), (-62.0, -52.2)]
 AUSTRALIA = [
     (113, -22), (114, -28), (114, -32), (115, -34), (118, -35), (122, -34),
     (125, -33), (129, -32), (132, -32), (135, -35), (137, -35), (140, -38),
@@ -226,13 +226,13 @@ PINS = {
     3: (31.9, 51.0),     # Nizhyn, Ukraine
     4: (56.2, 27.2),     # Strait of Hormuz
     5: (144.5, -37.2),   # Melbourne, Victoria
-    6: (-59.3, -51.8),   # Falkland Islands
+    6: (-59.3, -51.7),   # Falkland Islands (polygon centroid)
     7: (97.0, 19.8),     # Moe Bye, Myanmar
     8: (35.3, 32.0),     # Israel
     9: (-74.0, 40.7),    # New York
     10: (-98.0, 39.0),   # central USA
     11: (20.3, 41.5),    # Tirana
-    12: (-57.5, -34.8),  # Montevideo
+    12: (-58.5, -34.8),  # Montevideo (on the coast, was -57.5 in the sea)
 }
 
 # map legend, kevin-style: short place names under the map, 2 columns
