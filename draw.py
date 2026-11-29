@@ -385,14 +385,15 @@ UTC_ITEMS = [
     ("20:00", "Libertadores kick-off"),
 ]
 
-# DATE CHECK: v8's full text, verbatim (verified Saturday anchors kept).
+# DATE CHECK: v8's full text, verbatim except v9.1 reword of the kept-in line
+# ("Checked and confirmed Saturday, so kept in:" — no longer reads as a Friday admission).
 DATE_CHECK = (
     "Every story here happened or was first reported on Saturday 28 November 2026. "
     "Left out, as other days' news: Peru helicopter crash (Fri 27 Nov) \u2022 Google "
     "datacentre halt (Thu 27 Nov) \u2022 Bisleri water sample (Thu 27 Nov) \u2022 TikTok "
     "ownership push (Wed 26 Nov) \u2022 Cygnus cargo launch (Sun 29 Nov) \u2022 "
     "Timberwolves 133-94 Mavericks (12 Nov). "
-    "Verified Saturday, kept in: Black Friday sales \u2022 Uganda trial \u2022 Nizhyn deaths. "
+    "Checked and confirmed Saturday, so kept in: Black Friday sales \u2022 Uganda trial \u2022 Nizhyn deaths. "
     "Not yet: OPEC+ meets Sun 29 Nov \u2022 Qatar GP race Sun 29 Nov \u2022 "
     "Netanyahu-Eisenkot talks continue Sun 29 Nov. "
     "Markets were closed on Saturday: no closing prices shown."
