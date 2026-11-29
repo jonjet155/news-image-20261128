@@ -236,9 +236,9 @@ PANELS = [
     dict(n=1, cat="EAST ASIA \u2022 ELECTION", tag="CONFIRMED",
          sources="AP, CNA tally",
          head="KMT holds Taipei as Taiwan votes",
-         deck="Chiang Wan-an re-elected mayor; unofficial tally: KMT 11, DPP 10 of 22. "
-              "Nuclear referendum passes.",
+         deck="Chiang re-elected; nuclear referendum passes.",
          chip="53.7% IN TAIPEI",
+         seats=(11, 1, 10),
          why="KMT keeps Taipei and 11 of 22 seats."),
     dict(n=2, cat="S. & C. ASIA \u2022 DISASTER", tag="OFFICIALS",
          sources="AP, Reuters",
@@ -765,6 +765,27 @@ def draw_panel(img, d, p, x0, y0, w, h, wide):
         warn("panel %d deck wraps to %d lines (max %d): %s"
              % (p["n"], len(deck_lines), max_deck, p["deck"]))
     y = draw_lines(d, ix0, y, deck_lines, deck_f, INK, deck_lh)
+    # seat bar (panel 1 only): kevin's hero data-viz — stacked KMT/Indep/DPP
+    # seats of 22, drawn between deck and WHY so the tally is seen, not told
+    if p.get("seats"):
+        kmt, ind, dpp = p["seats"]
+        total = kmt + ind + dpp
+        bx, by = ix0, y + 2
+        bh = 12
+        segs = [(kmt, (46, 111, 176), "KMT %d" % kmt),
+                (ind, (150, 150, 150), "%d" % ind),
+                (dpp, (46, 125, 50), "DPP %d" % dpp)]
+        xx = bx
+        for count, fill, label in segs:
+            sw = iw * count / total
+            d.rectangle([xx, by, xx + sw, by + bh], fill=fill, outline=INK,
+                        width=1)
+            if label:
+                lf2 = font(SANS_B, 8)
+                d.text((xx + (sw - text_w(label, lf2)) / 2, by + 2), label,
+                       font=lf2, fill=(255, 255, 255))
+            xx += sw
+        y = by + bh
     # WHY IT MATTERS, only where it fits
     bottom = y0 + h - 3
     why_f = font(SANS, 10)
@@ -793,7 +814,8 @@ def draw_top(d):
     d.rectangle([0, 0, W, 20], fill=NAVY)
     f = font(SANS_B, 10)
     t = ("THE WORLD IN ONE DAY  \u2022  35 DATED STORIES  \u2022  10 REGIONS  "
-         "\u2022  ALL FROM SATURDAY 28 NOVEMBER 2026")
+         "\u2022  17 FIELDS  \u2022  13 DRAWN SCENES  \u2022  ALL FROM SATURDAY "
+         "28 NOVEMBER 2026")
     d.text(((W - text_w(t, f)) / 2, 4), t, font=f, fill=(255, 255, 255))
     # masthead
     mf = font(SERIF_B, 58)
@@ -864,7 +886,7 @@ def draw_map(d, x0, y0, w, h):
     note = "pins 1\u201312 on the map \u2022 13 in orbit"
     d.text((x0 + w - 8 - text_w(note, sf), y0 + 6), note, font=sf, fill=GREY)
     mx0, my0 = x0 + 4, y0 + 22
-    mw, mh = w - 8, h - 22 - 34
+    mw, mh = w - 8, h - 22 - 58
     d.rectangle([mx0, my0, mx0 + mw, my0 + mh], fill=MAP_SEA)
 
     def proj(lon, lat):
@@ -896,6 +918,15 @@ def draw_map(d, x0, y0, w, h):
                 outline=INK, width=1)
     d.rectangle([sx + 20, sy + 4, sx + 30, sy + 10], fill=(120, 120, 140),
                 outline=INK, width=1)
+    # named pin legend (kevin + makewin name every pin; v2's pins were
+    # numbers only). Two compact lines between map and HOW SURE.
+    pf2 = font(SANS, 8)
+    leg1 = "1 Taipei  2 Kunar  3 Nizhyn  4 Hormuz  5 Melbourne  6 Falklands"
+    leg2 = "7 Moe Bye  8 Israel  9 New York  10 USA  11 Tirana  12 Montevideo"
+    for i, leg in enumerate((leg1, leg2)):
+        if text_w(leg, pf2) > w - 16:
+            warn("map legend line %d too wide: %dpx" % (i + 1, text_w(leg, pf2)))
+        d.text((x0 + 8, y0 + h - 56 + i * 12), leg, font=pf2, fill=INK)
     # HOW SURE legend
     ly = y0 + h - 32
     d.line([x0 + 8, ly, x0 + w - 8, ly], fill=LIGHT_LINE, width=1)
