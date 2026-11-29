@@ -814,8 +814,7 @@ def draw_top(d):
     d.rectangle([0, 0, W, 20], fill=NAVY)
     f = font(SANS_B, 10)
     t = ("THE WORLD IN ONE DAY  \u2022  35 DATED STORIES  \u2022  10 REGIONS  "
-         "\u2022  17 FIELDS  \u2022  13 DRAWN SCENES  \u2022  ALL FROM SATURDAY "
-         "28 NOVEMBER 2026")
+         "\u2022  ALL FROM SATURDAY 28 NOVEMBER 2026")
     d.text(((W - text_w(t, f)) / 2, 4), t, font=f, fill=(255, 255, 255))
     # masthead
     mf = font(SERIF_B, 58)
