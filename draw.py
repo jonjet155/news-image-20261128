@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draw the news-image-20261128 entry: 'Saturday 28 November 2026'.
 
-Flat 2D vector front page, Superskie-34 layout: 35 dated stories
-(13 illustrated panels + 22 ALSO ON), drawn with Pillow locally.
+Flat 2D vector front page, Superskie-34 layout: 39 dated stories
+(13 illustrated panels + 26 ALSO ON), drawn with Pillow locally.
 The graded program (main.py) only copies the finished entry.png.
 
 Run: python3 draw.py  -> writes entry.png next to this file.
@@ -52,6 +52,7 @@ REGION_FILL = {
     "SE ASIA": (46, 125, 107),
     "OCEANIA": (58, 125, 158),
     "SPACE": (74, 74, 110),
+    "S. ATLANTIC": (139, 92, 140),
 }
 
 # ---------- fonts ----------
@@ -267,7 +268,7 @@ PANELS = [
          deck="Liberals win a majority; Premier Carroll loses his own seat.",
          chip="12 YEARS",
          why="Labor loses power in Victoria after 12 years."),
-    dict(n=6, cat="LATIN AMERICA \u2022 LAW", tag="CONFIRMED",
+    dict(n=6, cat="S. ATLANTIC \u2022 LAW", tag="CONFIRMED",
          sources="Reuters, ITLOS",
          head="Tribunal rejects Argentina on Falklands oil",
          deck="Judges vote 18-3 not to halt UK drilling at Sea Lion.",
@@ -343,6 +344,10 @@ ALSO_ON = [
     (33, "Prisoner escapes cuffs with soap, reported (Guardian)", "REPORTED"),
     (34, "Senegal beat Ghana 4-2, beach soccer (CAF)", "CONFIRMED"),
     (35, "Gulf of Aden: gunmen board ship, leave (UKMTO)", "REPORTED"),
+    (36, "London: All Blacks beat England 26-8 (NZ Herald)", "CONFIRMED"),
+    (37, "DR Congo: thousands flee army-M23 clashes (SABC)", "REPORTED"),
+    (38, "Algeria votes in local elections (Africanews)", "CONFIRMED"),
+    (39, "Kyiv marks Holodomor famine day (Kyiv Independent)", "CONFIRMED"),
 ]
 
 NUMBERS = [
@@ -355,18 +360,21 @@ NUMBERS = [
 ]
 
 REGIONS = [
-    ("N. AMERICA", 5), ("LATIN AMERICA", 5), ("EUROPE", 7),
-    ("MIDDLE EAST", 7), ("AFRICA", 5), ("S. & C. ASIA", 2),
-    ("EAST ASIA", 1), ("SE ASIA", 1), ("OCEANIA", 1), ("SPACE", 1),
+    ("N. AMERICA", 5), ("LATIN AMERICA", 3), ("EUROPE", 9),
+    ("MIDDLE EAST", 7), ("AFRICA", 7), ("S. & C. ASIA", 2),
+    ("EAST ASIA", 2), ("SE ASIA", 1), ("OCEANIA", 1), ("SPACE", 1),
+    ("S. ATLANTIC", 1),
 ]
 
 UTC_ITEMS = [
-    ("05:30", "Kunar school blast"),
-    ("06:30", "Ship boarded, Aden"),
-    ("13:15", "Kamchatka quake"),
-    ("16:20", "Taiwan count final"),
-    ("18:28", "F2 sprint, Qatar"),
-    ("20:00", "Libertadores final"),
+    ("05:30", "Kunar blast"),
+    ("06:30", "Aden boarding"),
+    ("09:30", "Labor loses"),
+    ("13:15", "Kamchatka M6.7"),
+    ("16:20", "Taiwan final"),
+    ("17:30", "LA quake"),
+    ("18:28", "F2 sprint"),
+    ("20:00", "Libertadores"),
 ]
 
 DATE_CHECK = (
@@ -792,8 +800,8 @@ def draw_top(d):
     # navy strip
     d.rectangle([0, 0, W, 20], fill=NAVY)
     f = font(SANS_B, 10)
-    t = ("THE WORLD IN ONE DAY  \u2022  35 DATED STORIES  \u2022  10 REGIONS  "
-         "\u2022  ALL FROM SATURDAY 28 NOVEMBER 2026")
+    t = ("THE WORLD IN ONE DAY  \u2022  39 DATED STORIES  \u2022  11 REGIONS  "
+         "\u2022  18 FIELDS  \u2022  ALL FROM SATURDAY 28 NOVEMBER 2026")
     d.text(((W - text_w(t, f)) / 2, 4), t, font=f, fill=(255, 255, 255))
     # masthead
     mf = font(SERIF_B, 58)
@@ -923,7 +931,7 @@ def draw_also_on(d, x0, y0, w, h):
     d.rectangle([x0, y0, x0 + w, y0 + h], fill=PANEL_BG, outline=PANEL_LINE,
                 width=2)
     hf = font(SANS_B, 12)
-    t = "ALSO ON SATURDAY 28 NOVEMBER \u2014 22 MORE DATED STORIES"
+    t = "ALSO ON SATURDAY 28 NOVEMBER \u2014 26 MORE DATED STORIES"
     d.text((x0 + 8, y0 + 5), t, font=hf, fill=INK)
     sf = font(SANS, 9)
     note = "C=confirmed, O=officials, S=claim, R=reported"
@@ -934,11 +942,11 @@ def draw_also_on(d, x0, y0, w, h):
     letter = {"CONFIRMED": "C", "OFFICIALS": "O", "SAID": "S",
               "REPORTED": "R"}
     col_w = (w - 16 - 12) // 2
-    pitch = 13.8
+    pitch = 12.4
     y_start = y0 + 24
     for idx, (n, line, tag) in enumerate(ALSO_ON):
-        col = idx // 11
-        row = idx % 11
+        col = idx // 13
+        row = idx % 13
         cx = x0 + 8 + col * (col_w + 12)
         cy = y_start + row * pitch
         # number + veracity-letter chip, coloured by veracity
@@ -973,26 +981,26 @@ def main():
     d = ImageDraw.Draw(img)
     draw_top(d)
     # rows of panels
-    # row 1: 3 wide, y 184-394
+    # row 1: 3 wide, y 184-390
     x = 8
     w3 = (W - 16 - 12) // 3
     for i, p in enumerate(PANELS[:3]):
-        draw_panel(img, d, p, x, 184, w3, 210, wide=True)
+        draw_panel(img, d, p, x, 184, w3, 206, wide=True)
         x += w3 + 6
-    # row 2: 5 small, y 400-578
+    # row 2: 5 small, y 396-572
     x = 8
     w5 = (W - 16 - 24) // 5
     for i, p in enumerate(PANELS[3:8]):
-        draw_panel(img, d, p, x, 400, w5, 178, wide=False)
+        draw_panel(img, d, p, x, 396, w5, 176, wide=False)
         x += w5 + 6
-    # row 3: 5 small, y 584-762
+    # row 3: 5 small, y 578-754
     x = 8
     for i, p in enumerate(PANELS[8:13]):
-        draw_panel(img, d, p, x, 584, w5, 178, wide=False)
+        draw_panel(img, d, p, x, 578, w5, 176, wide=False)
         x += w5 + 6
-    # bottom: map left, ALSO ON right, y 768-946
-    draw_map(d, 8, 768, 322, 178)
-    draw_also_on(d, 338, 768, W - 8 - 338, 178)
+    # bottom: map left, ALSO ON right, y 760-946
+    draw_map(d, 8, 760, 322, 186)
+    draw_also_on(d, 338, 760, W - 8 - 338, 186)
     # DATE CHECK footer, y 952-1024
     draw_date_check(d, 952, 1016)
     img.save(OUT, "PNG", optimize=True)

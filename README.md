@@ -4,8 +4,8 @@
 [![rank](https://make.fun/badge/news-image-20261128/jonjet155/news-image-20261128/rank.svg)](https://make.fun/c/news-image-20261128)
 [![reward](https://make.fun/badge/news-image-20261128/jonjet155/news-image-20261128/reward.svg)](https://make.fun/c/news-image-20261128)
 
-One image summing up the world's news of **Saturday 28 November 2026** — 35 dated
-stories: 13 illustrated panels plus 22 more in the ALSO ON list, with a world map,
+One image summing up the world's news of **Saturday 28 November 2026** — 39 dated
+stories: 13 illustrated panels plus 26 more in the ALSO ON list, with a world map,
 a UTC timeline, six big numbers, regional counts and a DATE CHECK box. Entry for
 the [make.fun competition news-image-20261128](https://make.fun/c/news-image-20261128).
 
